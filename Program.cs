@@ -6,7 +6,7 @@ var logger = LogManager.Setup().LoadConfigurationFromFile(path).GetCurrentClassL
 
 logger.Info("Program started");
 
-string file = "dk.csv";
+string file = "mario.csv";
 // make sure movie file exists
 if (!File.Exists(file))
 {
@@ -19,6 +19,9 @@ else
     List<UInt64> Ids = [];
     List<string> Names = [];
     List<string?> Descriptions = [];
+    List<string> Species = [];
+    List<string> FirstAppearance = [];
+    List<string> YearCreated = [];
     // to populate the lists with data, read from the data file
     try
     {
@@ -38,6 +41,12 @@ else
                 Names.Add(characterDetails[1]);
                 // 3rd array element contains character description
                 Descriptions.Add(characterDetails[2]);
+                // 4th array element contains character species
+                Species.Add(characterDetails[3]);
+                // 5th array element contains when the character first appeard
+                FirstAppearance.Add(characterDetails[4]);
+                // 6th array element contains the year the character was created
+                YearCreated.Add(characterDetails[5]);
             }
         }
         sr.Close();
@@ -77,15 +86,26 @@ else
                     // input character description
                     Console.WriteLine("Enter description:");
                     string? Description = Console.ReadLine();
-                    // Console.WriteLine($"{Id}, {Name}, {Description}");
+                    // input character species
+                    Console.WriteLine("Enter Species:");
+                    string speciesInput = Console.ReadLine() ?? "";
+                    // input the characters first apperance
+                    Console.WriteLine("Enter First Appearance");
+                    string firstAppearanceInput = Console.ReadLine() ?? "";
+                    // input the year the character was created
+                    Console.WriteLine("Enter Year Created:");
+                    string yearCreatedInput = Console.ReadLine() ?? "";
                     // create file from data
                     StreamWriter sw = new(file, true);
-                    sw.WriteLine($"{Id},{Name},{Description}");
+                    sw.WriteLine($"{Id},{Name},{Description},{speciesInput},{firstAppearanceInput},{yearCreatedInput}");
                     sw.Close();
                     // add new character details to Lists
                     Ids.Add(Id);
                     Names.Add(Name);
                     Descriptions.Add(Description);
+                    Species.Add(speciesInput);
+                    FirstAppearance.Add(firstAppearanceInput);
+                    YearCreated.Add(yearCreatedInput);
                     // log transaction
                     logger.Info($"Character id {Id} added");
                 }
@@ -103,6 +123,9 @@ else
                 Console.WriteLine($"Id: {Ids[i]}");
                 Console.WriteLine($"Name: {Names[i]}");
                 Console.WriteLine($"Description: {Descriptions[i]}");
+                Console.WriteLine($"Species: {Species[i]}");
+                Console.WriteLine($"First Apperance: {FirstAppearance[i]}");
+                Console.WriteLine($"Year Created: {YearCreated[i]}");
                 Console.WriteLine();
             }
         }
